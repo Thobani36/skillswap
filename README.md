@@ -25,6 +25,7 @@ Built with **Python + Flet 1.1.4**, using **mockapi.io** (REST) or a local JSON 
 | 📊 **Community insights** | Most-wanted skills vs. how many people can teach them, skills nobody teaches yet, and a top-swappers leaderboard. |
 | 📱 **Scan to join** | A QR code screen so the whole class can join from their phones. |
 | 🌙 **Dark mode** | Remembered on the device. |
+| 📲 **Install as an app** | Chrome offers to install it; it appears as SkillSwap with its own icon. |
 
 ---
 
@@ -167,6 +168,7 @@ skillswap/
 ├── copy_to_mockapi.py  # copy your local data file to mockapi.io
 ├── publish_web.py   # build the static online version (InfinityFree)
 ├── Dockerfile       # run as a container on a Docker host
+├── assets/          # app name and icons for "Install app" (replace Flet's)
 ├── ui/              # theme + reusable widgets
 ├── views/           # one file per screen; each returns an ft.View
 ├── tests/           # pytest tests (48)

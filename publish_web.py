@@ -29,7 +29,7 @@ DIST = HERE / "dist"
 # Only these go online.
 APP_FILES = ["main.py", "app.py", "config.py", "models.py", "storage.py", "auth.py",
              "matching.py", "swaps.py", "stats.py", "seed_data.py", "requirements.txt"]
-APP_DIRS = ["ui", "views"]
+APP_DIRS = ["ui", "views", "assets"]   # assets: SkillSwap name and icons for "Install app"
 
 # InfinityFree silently deletes files bigger than this (bytes).
 SIZE_LIMITS = {".js": 1_000_000, ".mjs": 1_000_000, ".html": 1_000_000, ".htaccess": 10_000}
