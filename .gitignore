@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+# local data (phone numbers): never commit or upload it
+data/
+.flet/
+dist/

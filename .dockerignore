@@ -1,0 +1,16 @@
+# Keep the image small, and never ship the local data file (it has phone numbers).
+data/
+dist/
+tests/
+docs/
+.flet/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.md
+Dockerfile
+.dockerignore
+.gitignore
+publish_web.py
+requirements-dev.txt
+pytest.ini
