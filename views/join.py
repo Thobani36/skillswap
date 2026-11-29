@@ -1,6 +1,7 @@
 """Join screen ( /join ): a big QR code so classmates can open the app on their phones."""
 
 import io
+import ipaddress
 import socket
 from urllib.parse import urlparse
 
@@ -32,6 +33,27 @@ def join_url(page: ft.Page) -> str:
     return f"http://{lan_ip()}:{port}"
 
 
+def is_local_address(host: str) -> bool:
+    """True for addresses only reachable on this network (localhost, 192.168.x.x, 10.x.x.x...)."""
+    if host in ("localhost", "") or host.endswith(".local"):
+        return True
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False                      # a domain name, e.g. skillswap-k9tu.onrender.com
+    return ip.is_private or ip.is_loopback or ip.is_link_local
+
+
+def join_note(url: str, web: bool) -> str:
+    """The hint under the QR code, depending on where the app is running."""
+    if not web:
+        return ("Tip: start SkillSwap in web mode so phones can join:\n"
+                f'flet run --web --host "*" --port {config.WEB_PORT} main.py')
+    if is_local_address(urlparse(url).hostname or ""):
+        return "Phones must be on the same Wi-Fi as this computer."
+    return "Open it on any phone with internet."
+
+
 def qr_png(text: str) -> bytes:
     buffer = io.BytesIO()
     segno.make(text, error="m").save(buffer, kind="png", scale=10, border=2)
@@ -44,14 +66,7 @@ async def build(app) -> ft.View:
     async def back(e):
         await app.go("/discover" if app.user else "/")
 
-    note = (
-        "Open it on any phone with internet."
-        if config.IN_BROWSER
-        else "Phones must be on the same Wi-Fi as this computer."
-        if app.page.web
-        else "Tip: start SkillSwap in web mode so phones can join:\n"
-             f'flet run --web --host "*" --port {config.WEB_PORT} skillswap/main.py'
-    )
+    note = join_note(url, web=bool(app.page.web))
 
     return ft.View(
         route="/join",
