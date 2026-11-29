@@ -31,30 +31,25 @@ Built with **Python + Flet 1.1.4**, using **mockapi.io** (REST) or a local JSON 
 
 ## Run it
 
-From the project folder (`flet-project`):
+You need **Python 3.10 or newer**. Open a terminal in this folder (the one with `main.py`):
 
 ```bash
-# install what it needs (once); requirements-dev.txt adds pytest for the tests
-.venv/bin/pip install -r skillswap/requirements-dev.txt
-
-# desktop app
-cd skillswap
-../.venv/bin/python main.py
+pip install -r requirements.txt     # once; the first run needs internet
+python main.py                      # opens the desktop app
 ```
+
+On Windows, use `py` if `python` isn't found. The first start takes a minute while Flet
+downloads its desktop window. Optional: work in a virtual environment. Create it with
+`python -m venv .venv`, then activate it before installing: `.venv\Scripts\activate`
+(Windows) or `source .venv/bin/activate` (macOS/Linux).
 
 ### Run it for the whole class (phones join with the QR code)
 
 ```bash
-cd skillswap
-../.venv/bin/flet run --web --host "*" --port 8550 main.py
+flet run --web --host "*" --port 8550 main.py
 ```
 
-Or, without opening a browser on the presenting computer:
-
-```bash
-cd skillswap
-FLET_FORCE_WEB_SERVER=1 FLET_SERVER_PORT=8550 ../.venv/bin/python main.py
-```
+On Linux, if the desktop window won't open, this web version always works.
 
 Open the **QR code** screen (the QR icon at the top, or *Invite classmates* on the login
 screen). Anyone on the **same Wi-Fi** scans it and SkillSwap opens on their phone.
@@ -82,13 +77,13 @@ To use **mockapi.io** instead:
 3. Paste it into `MOCKAPI_URL` in `config.py`, between the quotes.
 4. Load the demo data (this also clears any random sample rows mockapi created):
    ```bash
-   ../.venv/bin/python seed.py --reset
+   python seed.py --reset
    ```
    Or copy **your own local data** instead (replaces everything on mockapi; real-looking
    phone numbers become fake ones, and swaps are re-linked to the users' new ids):
    ```bash
-   ../.venv/bin/python copy_to_mockapi.py --dry-run   # see what would be copied
-   ../.venv/bin/python copy_to_mockapi.py
+   python copy_to_mockapi.py --dry-run   # see what would be copied
+   python copy_to_mockapi.py
    ```
 
 ### How the app uses the REST API (`storage.py`)
@@ -112,11 +107,10 @@ builds a static version of the app where Python runs inside each visitor's brows
 All visitors share the data through mockapi.io.
 
 1. **Set up mockapi.io** (the section above): create `users` and `swaps`, put the URL in
-   `MOCKAPI_URL` in `config.py`, and load the demo data with `../.venv/bin/python seed.py --reset`.
+   `MOCKAPI_URL` in `config.py`, and load the demo data with `python seed.py --reset`.
 2. **Build the site:**
    ```bash
-   cd skillswap
-   ../.venv/bin/python publish_web.py
+   python publish_web.py
    ```
    This creates `dist/` with about 60 files (15 MB) and checks them against InfinityFree's
    size limits. It builds from a clean copy of the code, so your local data file, tests
@@ -139,7 +133,6 @@ On a host that runs Docker containers (e.g. Render or Koyeb), the normal Python 
 version runs instead: quicker to open, and it works in every browser.
 
 ```bash
-cd skillswap
 docker build -t skillswap .
 docker run -p 8550:8550 -e SKILLSWAP_API_URL="https://<your-id>.mockapi.io/api/v1" skillswap
 ```
@@ -171,7 +164,7 @@ skillswap/
 ├── assets/          # app name and icons for "Install app" (replace Flet's)
 ├── ui/              # theme + reusable widgets
 ├── views/           # one file per screen; each returns an ft.View
-├── tests/           # pytest tests (48)
+├── tests/           # pytest tests (53)
 └── docs/design.md   # design document
 ```
 
@@ -181,13 +174,14 @@ Data models, persistence and UI are kept separate, so each can be tested on its 
 ## Tests
 
 ```bash
-cd skillswap
-../.venv/bin/python -m pytest
+pip install -r requirements-dev.txt   # adds pytest
+python -m pytest
 ```
 
-48 tests cover models, both storage backends (the API backend runs against a local
-stand-in for mockapi.io), sign-up/login, profile edits (including renaming with your PIN),
-matching, the full swap and free-help lifecycles, and the community stats.
+53 tests cover models, both storage backends (the API backend runs against a local
+stand-in for mockapi.io), sign-up/login and saved logins, profile edits (including
+renaming with your PIN), matching and search, the full swap and free-help lifecycles,
+copying data to mockapi.io, and the community stats.
 
 ---
 
