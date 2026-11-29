@@ -61,6 +61,8 @@ async def main(page: ft.Page):
         app.user = next((u for u in users if u.name.lower() == dev_user.lower()), None)
         if app.user:
             app.incoming_count = app.count_incoming(load_swaps(BACKEND))
+    if app.user is None:
+        await app.restore_login()      # stay logged in after a server restart or lost connection
 
     latest_navigation = 0
 

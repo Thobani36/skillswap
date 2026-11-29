@@ -4,9 +4,11 @@ Accounts: validation, registration, login and profile updates.
 
 import dataclasses
 import hashlib
+import hmac
 import re
 
 from models import User, normalize_phone, now_iso, split_skills
+from storage import NotFoundError
 
 MAX_SKILLS = 10
 MAX_SKILL_LENGTH = 30
@@ -121,6 +123,26 @@ def login(backend, name: str, pin: str) -> User:
     if user is None or user.pin_hash != hash_pin(user.name, pin.strip()):
         raise ValidationError({"pin": "Name or PIN is incorrect."})
     return user
+
+
+def login_token(user: User) -> str:
+    """A "remember me" key saved on the device, so a new session can log straight back in.
+
+    It's made from the stored PIN hash, so it changes when that does (e.g. after a
+    rename), which logs other devices out.
+    """
+    return hashlib.sha256(f"remember:{user.id}:{user.pin_hash}".encode()).hexdigest()
+
+
+def user_for_token(backend, user_id: str, token: str) -> User | None:
+    """The user a saved login belongs to, or None if it's no longer valid."""
+    if not user_id or not token:
+        return None
+    try:
+        user = User.from_dict(backend.get("users", user_id))
+    except NotFoundError:
+        return None
+    return user if hmac.compare_digest(login_token(user), token) else None
 
 
 def update_profile(backend, user: User, bio: str, teach, learn,

@@ -147,6 +147,13 @@ without a session redirects to `/`. Unknown routes fall back to `/`.
   - refreshing the screen you're on updates the existing View in place. Replacing the
     View while a dialog is open or closing leaves that dialog stuck on screen for good.
 - Changing your name needs your PIN, because the stored PIN hash is salted with the name.
+- The login is remembered on the device (a key made from the user id and PIN hash, in
+  `SharedPreferences`), so a new session logs straight back in. New sessions happen whenever
+  the server restarts (free hosts restart it after being idle) or a dropped connection can't
+  be resumed; without this the user was thrown back to the login screen. Log out forgets it.
+- After a server restart, a reconnected browser ignores our `SharedPreferences` service (its
+  id clashes with the one from before the restart). `App._prefs` waits 2 s at most, then
+  swaps in a fresh service and tries again, instead of hanging 10 s per call.
 
 ## 8. Testing
 

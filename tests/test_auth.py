@@ -108,3 +108,24 @@ def test_rename_to_someone_elses_name_is_rejected(backend):
 def test_login_works_when_name_was_typed_with_extra_spaces(backend):
     register_lerato(backend, name="  Lerato   Mokoena ")
     assert auth.login(backend, "Lerato Mokoena", "1234").name == "Lerato Mokoena"
+
+
+def test_saved_login_logs_the_same_user_back_in(backend):
+    user = register_lerato(backend)
+    token = auth.login_token(user)
+    assert auth.user_for_token(backend, user.id, token).name == "Lerato Mokoena"
+
+
+def test_saved_login_rejects_wrong_token_missing_user_and_blanks(backend):
+    user = register_lerato(backend)
+    assert auth.user_for_token(backend, user.id, "not-the-token") is None
+    assert auth.user_for_token(backend, "999", auth.login_token(user)) is None
+    assert auth.user_for_token(backend, "", "") is None
+
+
+def test_renaming_changes_the_saved_login(backend):
+    user = register_lerato(backend)
+    old_token = auth.login_token(user)
+    renamed = auth.update_profile(backend, user, "Hi!", "Public speaking", "Python", name="Lerato Dlamini", pin="1234")
+    assert auth.user_for_token(backend, user.id, old_token) is None        # other devices must log in again
+    assert auth.user_for_token(backend, user.id, auth.login_token(renamed)).id == user.id

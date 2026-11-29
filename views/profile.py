@@ -65,6 +65,7 @@ async def build(app) -> ft.View:
             app.user = updated
             if updated.name != me.name:
                 await app.remember("last_name", updated.name)   # pre-fills the login screen
+                await app.save_login(updated)                   # a new name changes the saved login
             app.toast("Profile saved. Your matches are updated ✨")
             await app.refresh()                                 # redraw the header with the new details
             return
