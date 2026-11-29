@@ -8,6 +8,7 @@ from models import User
 from storage import StorageError
 from swaps import SwapError
 from ui import widgets
+from ui.theme import PERFECT_COLOR
 
 
 def full_width(dropdown: ft.Dropdown) -> ft.Row:
@@ -39,7 +40,7 @@ def open_propose_dialog(app, them: User, teach_options: list[str], learn_options
             app.page.update()
             return
         app.close_dialog(dialog)
-        app.toast(f"Swap request sent to {them.first_name} ✨")
+        app.toast(f"Swap request sent to {them.first_name}.")
 
     send.on_click = do_send
     dialog = ft.AlertDialog(
@@ -236,7 +237,8 @@ async def build(app) -> ft.View:
     def show_matches():
         controls = []
         if perfect:
-            controls.append(widgets.heading("🔁 Perfect Swaps", "You can teach each other. Start here!"))
+            controls.append(widgets.heading("Perfect Swaps", "You can teach each other. Start here!",
+                                                icon=ft.Icons.SWAP_HORIZ, icon_color=PERFECT_COLOR))
             controls += [match_card(app, m) for m in perfect]
         if others:
             controls.append(widgets.heading("More matches", "One-way matches. Make them an offer anyway."))
@@ -273,7 +275,7 @@ async def build(app) -> ft.View:
 
     header = ft.Column(
         [
-            ft.Text(f"Hi {me.first_name} 👋", size=26, weight=ft.FontWeight.BOLD),
+            ft.Text(f"Hi {me.first_name}", size=26, weight=ft.FontWeight.BOLD),
             ft.Text(
                 f"{len(matches)} {'person matches' if len(matches) == 1 else 'people match'} your skills"
                 + (f" · {len(perfect)} perfect {'swap' if len(perfect) == 1 else 'swaps'}" if perfect else ""),

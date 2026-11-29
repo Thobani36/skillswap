@@ -111,7 +111,7 @@ async def main(page: ft.Page):
                 if count == app.incoming_count:
                     continue
                 if count > app.incoming_count:
-                    app.toast("🔔 New request! Check your Requests tab.")
+                    app.toast("New request! Check your Requests tab.", icon=ft.Icons.NOTIFICATIONS_ACTIVE)
                 app.set_incoming_count(count)
                 if page.route == "/requests":
                     await show_route()

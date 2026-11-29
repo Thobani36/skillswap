@@ -124,13 +124,13 @@ def roles(swap: Swap, user_id: str) -> tuple[str, str]:
 
 def whatsapp_message(me: User, partner: User, swap: Swap) -> str:
     i_teach, i_learn = roles(swap, me.id)
-    hello = f"Hi {partner.first_name}! It's {me.first_name} from SkillSwap 👋 "
+    hello = f"Hi {partner.first_name}! It's {me.first_name} from SkillSwap. "
     if swap.is_free_help and i_teach:
         return hello + f"I'm happy to help you with {i_teach}, nothing needed in return. When suits you?"
     if swap.is_free_help:
         return hello + f"Thanks so much for offering to help me with {i_learn}! When suits you?"
     return (
-        f"Hi {partner.first_name}! It's {me.first_name} from SkillSwap 👋 "
+        f"Hi {partner.first_name}! It's {me.first_name} from SkillSwap. "
         f"Ready for our swap? I'll teach you {i_teach} and you'll teach me {i_learn}. "
         f"When suits you?"
     )
@@ -139,6 +139,6 @@ def whatsapp_message(me: User, partner: User, swap: Swap) -> str:
 def whatsapp_link(phone: str, message: str) -> str:
     """A link that opens a WhatsApp chat with the message already typed.
 
-    (Not wa.me: its redirect turns emoji like 👋 into "�".)
+    (Not wa.me: its redirect turns emoji into "�".)
     """
     return f"https://api.whatsapp.com/send?phone={normalize_phone(phone)}&text={quote(message)}"

@@ -65,7 +65,7 @@ async def build(app) -> ft.View:
 
     max_demand = max((s.demand for s in wanted), default=1)
     wanted_card = widgets.card(ft.Column(
-        [widgets.heading("🔥 Most wanted skills", "What the class wants to learn, and whether anyone can teach it")]
+        [widgets.heading("Most wanted skills", "What the class wants to learn, and whether anyone can teach it")]
         + ([wanted_row(s, max_demand) for s in wanted] or [ft.Text("No data yet.")]),
         spacing=14,
     ))
@@ -75,7 +75,8 @@ async def build(app) -> ft.View:
     if gaps:
         controls.append(widgets.card(ft.Column(
             [
-                widgets.heading("🕳️ Nobody teaches these yet", "People want them, but no one has offered. Could you?"),
+                widgets.heading("Nobody teaches these yet", "People want them, but no one has offered. Could you?",
+                                icon=ft.Icons.SEARCH_OFF),
                 widgets.chips([f"{g.skill} · {g.demand} want" for g in gaps], "gap"),
                 ft.Row([ft.TextButton("Add a skill to my profile", icon=ft.Icons.EDIT, on_click=go_profile)],
                        alignment=ft.MainAxisAlignment.END),

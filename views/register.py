@@ -62,7 +62,7 @@ async def build(app) -> ft.View:
         except StorageError as err:
             app.toast(str(err), error=True)
         else:
-            app.toast(f"Welcome to SkillSwap, {user.first_name}! 🎉")
+            app.toast(f"Welcome to SkillSwap, {user.first_name}!")
             await app.sign_in(user)
             return
         create_button.disabled = False

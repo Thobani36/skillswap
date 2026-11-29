@@ -78,10 +78,14 @@ class App:
         dialog.open = False
         dialog.update()
 
-    def toast(self, message: str, error: bool = False) -> None:
+    def toast(self, message: str, error: bool = False, icon=None) -> None:
+        content = ft.Text(message, color=ft.Colors.ON_ERROR_CONTAINER if error else None)
+        if icon:
+            content = ft.Row([ft.Icon(icon, color=ft.Colors.INVERSE_PRIMARY, size=20),
+                              ft.Text(message, expand=True)], spacing=10)
         self.page.show_dialog(
             ft.SnackBar(
-                content=ft.Text(message, color=ft.Colors.ON_ERROR_CONTAINER if error else None),
+                content=content,
                 bgcolor=ft.Colors.ERROR_CONTAINER if error else None,
                 show_close_icon=error,
             )

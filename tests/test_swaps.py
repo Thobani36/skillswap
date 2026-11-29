@@ -77,7 +77,7 @@ def test_whatsapp_link_and_message_point_of_view(backend, people):
     message = swaps.whatsapp_message(lerato, sipho, swap)
     assert "I'll teach you Public speaking and you'll teach me Python" in message
     link = swaps.whatsapp_link("082 123 4567", message)
-    # api.whatsapp.com directly: wa.me's redirect turns emoji like 👋 into "�"
+    # api.whatsapp.com directly: wa.me's redirect turns emoji into "�"
     assert link.startswith("https://api.whatsapp.com/send?phone=27821234567&text=")
     assert unquote(link.split("text=")[1]) == message
 

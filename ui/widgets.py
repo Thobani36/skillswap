@@ -54,8 +54,12 @@ def labelled_chips(label: str, skills: list[str], kind: str) -> ft.Column:
     )
 
 
-def heading(text: str, subtitle: str | None = None) -> ft.Column:
-    controls = [ft.Text(text, size=18, weight=ft.FontWeight.BOLD)]
+def heading(text: str, subtitle: str | None = None, icon=None, icon_color=ft.Colors.PRIMARY) -> ft.Column:
+    title = ft.Text(text, size=18, weight=ft.FontWeight.BOLD)
+    if icon:
+        title = ft.Row([ft.Icon(icon, size=22, color=icon_color), title], spacing=6,
+                       vertical_alignment=ft.CrossAxisAlignment.CENTER)
+    controls = [title]
     if subtitle:
         controls.append(ft.Text(subtitle, size=13, color=ft.Colors.ON_SURFACE_VARIANT))
     return ft.Column(controls, spacing=2)
@@ -88,7 +92,11 @@ def match_ring(score: int) -> ft.Stack:
 
 def perfect_badge() -> ft.Container:
     return ft.Container(
-        content=ft.Text("🔁 Perfect Swap", size=11, weight=ft.FontWeight.BOLD, color=ft.Colors.BLACK),
+        content=ft.Row(
+            [ft.Icon(ft.Icons.SWAP_HORIZ, size=13, color=ft.Colors.BLACK),
+             ft.Text("Perfect Swap", size=11, weight=ft.FontWeight.BOLD, color=ft.Colors.BLACK)],
+            spacing=3, tight=True, vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
         bgcolor=PERFECT_COLOR,
         padding=ft.Padding.symmetric(horizontal=8, vertical=3),
         border_radius=12,

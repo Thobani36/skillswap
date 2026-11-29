@@ -44,7 +44,7 @@ DEMO_SWAPS = [
     ("Kyle Adams", "Johan van der Merwe", "SQL", "Afrikaans", "completed", "", 5),
     ("Bongani Zulu", "Thabo Khumalo", "Chess", "Video editing", "completed", "", 3),
     ("Sipho Ndlovu", "Lerato Mokoena", "Python", "Public speaking", "pending",
-     "Hey Lerato! I have a presentation next week and I'm panicking 😅", 0),
+     "Hey Lerato! I have a presentation next week and I'm panicking.", 0),
     ("Ayesha Patel", "Lerato Mokoena", "Excel", "isiZulu", "pending",
      "I'd love to finally speak isiZulu with my neighbours!", 1),
 ]

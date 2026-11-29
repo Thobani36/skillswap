@@ -83,7 +83,7 @@ async def build(app) -> ft.View:
                 content=ft.Column(
                     [
                         hero(),
-                        ft.Text("Welcome back 👋", size=20, weight=ft.FontWeight.BOLD, text_align=ft.TextAlign.CENTER),
+                        ft.Text("Welcome back", size=20, weight=ft.FontWeight.BOLD, text_align=ft.TextAlign.CENTER),
                         name,
                         pin,
                         login_button,

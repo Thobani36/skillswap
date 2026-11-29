@@ -63,7 +63,9 @@ async def build(app) -> ft.View:
                 [
                     ft.Row([ft.IconButton(ft.Icons.ARROW_BACK, tooltip="Back", on_click=back)], width=420),
                     ft.Text("Join SkillSwap", size=32, weight=ft.FontWeight.BOLD),
-                    ft.Text("Scan with your phone camera 📱", size=16, color=ft.Colors.ON_SURFACE_VARIANT),
+                    ft.Row([ft.Icon(ft.Icons.QR_CODE_SCANNER, size=20, color=ft.Colors.ON_SURFACE_VARIANT),
+                            ft.Text("Scan with your phone camera", size=16, color=ft.Colors.ON_SURFACE_VARIANT)],
+                           spacing=6, tight=True),
                     ft.Container(
                         content=ft.Image(src=qr_png(url), width=300, height=300),
                         bgcolor=ft.Colors.WHITE, padding=12, border_radius=20,

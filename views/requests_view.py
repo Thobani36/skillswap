@@ -108,7 +108,7 @@ async def build(app) -> ft.View:
         actions_alignment = ft.MainAxisAlignment.END
         if swap.status == "pending" and swap.to_id == me.id:
             async def accept(e, s=swap):
-                await act(swaps.respond, s, me, True, success="Swap accepted! Say hi on WhatsApp 🎉", next_tab="active")
+                await act(swaps.respond, s, me, True, success="Swap accepted! Say hi on WhatsApp.", next_tab="active")
 
             async def decline(e, s=swap, p=partner):
                 async def do():

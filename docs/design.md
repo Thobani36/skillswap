@@ -22,7 +22,7 @@ users during the demo: they scan a QR code and join on their own phones.
 |---|---|---|
 | 1 | Create a profile: name, WhatsApp number, 4-digit PIN, bio, skills to teach, skills to learn | Gets people in within 30 seconds |
 | 2 | Log in with name + PIN, with the name remembered on this device | Gets returning users in quickly |
-| 3 | **Discover**: ranked matches with a match % and a 🔁 *Perfect Swap* badge for mutual matches | The core value and the "wow" |
+| 3 | **Discover**: ranked matches with a match % and a *Perfect Swap* badge for mutual matches | The core value and the "wow" |
 | 4 | Search anyone by skill ("who teaches Excel?") | Lets people find a skill directly |
 | 5 | **Propose a swap**: "I'll teach you *X* if you teach me *Y*" | Turns a match into action |
 | 6 | **Requests**: incoming / active / history. Accept, decline, mark complete | Covers the whole swap lifecycle |
