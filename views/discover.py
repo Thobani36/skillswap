@@ -3,7 +3,7 @@
 import flet as ft
 
 import swaps
-from matching import find_matches, matching_offers, people_to_help, search_teachers
+from matching import find_matches, matching_offers, people_to_help, search_people
 from models import User
 from storage import StorageError
 from swaps import SwapError
@@ -159,26 +159,40 @@ def match_card(app, match) -> ft.Container:
     return card
 
 
+def offer_help_button(app, them: User) -> ft.Control:
+    async def offer(e):
+        open_help_dialog(app, them)
+
+    return ft.FilledTonalButton("Offer help", icon=ft.Icons.VOLUNTEER_ACTIVISM, on_click=offer)
+
+
 def search_card(app, them: User, hits: list[str]) -> ft.Container:
+    """A search result: shows what they teach and want, with every action that fits."""
     me = app.user
     i_teach = matching_offers(me.teach, them.learn)
-    body = [widgets.labelled_chips("Teaches", hits, "match")]
-    if i_teach:
-        body.append(widgets.labelled_chips("Wants to learn from you", i_teach, "learn"))
-    action = propose_button(app, them, teach_options=i_teach or me.teach, learn_options=hits)
+    body = []
+    if hits:
+        body.append(widgets.labelled_chips("Teaches", hits, "match"))
+    elif them.teach:
+        body.append(widgets.labelled_chips("Can teach", them.teach, "teach"))
+    if them.learn:
+        body.append(widgets.labelled_chips("Wants to learn", them.learn, "learn"))
+
+    actions = []
+    if them.learn:
+        actions.append(offer_help_button(app, them))
+    if hits or them.teach:
+        actions.append(propose_button(app, them, teach_options=i_teach or me.teach, learn_options=hits or them.teach))
+    action = ft.Row(actions, alignment=ft.MainAxisAlignment.END, spacing=8)
     return person_card(them, [name_line(them, False), bio_text(them)], body, action)
 
 
 def help_card(app, them: User) -> ft.Container:
     """Someone who wants to learn something: offer to help, whatever is on your profile."""
-    async def offer(e):
-        open_help_dialog(app, them)
-
     body = [widgets.labelled_chips("Wants help with", them.learn, "learn")]
     if them.teach:
         body.append(widgets.labelled_chips("Could teach you back", them.teach, "teach"))
-    action = ft.FilledTonalButton("Offer help", icon=ft.Icons.VOLUNTEER_ACTIVISM, on_click=offer)
-    return person_card(them, [name_line(them, False), bio_text(them)], body, action)
+    return person_card(them, [name_line(them, False), bio_text(them)], body, offer_help_button(app, them))
 
 
 async def build(app) -> ft.View:
@@ -260,16 +274,17 @@ async def build(app) -> ft.View:
         if not query:
             show_matches()
         else:
-            found = search_teachers(query, users, exclude_id=me.id)
-            results.controls = [widgets.heading(f'Who teaches "{query}"?',
+            found = search_people(query, users, exclude_id=me.id)
+            results.controls = [widgets.heading(f'Results for "{query}"',
                                                 f"{len(found)} {'person' if len(found) == 1 else 'people'} found")]
             results.controls += [search_card(app, u, hits) for u, hits in found] or [
                 widgets.empty_state(ft.Icons.SEARCH_OFF, "Nobody yet",
-                                    "Nobody teaches that yet. Add it to the skills you want, and you'll get matched when someone joins.")
+                                    "No classmate has that name, and nobody teaches that skill yet. "
+                                    "Add it to the skills you want, and you'll get matched when someone joins.")
             ]
         results.update()
 
-    search = ft.TextField(width=float("inf"), hint_text="Who teaches…? Try “Excel”", prefix_icon=ft.Icons.SEARCH,
+    search = ft.TextField(width=float("inf"), hint_text="Search classmates or skills, e.g. “Excel”", prefix_icon=ft.Icons.SEARCH,
                           border_radius=30, on_change=on_search)
     show_matches()
 

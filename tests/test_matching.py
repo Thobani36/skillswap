@@ -79,3 +79,28 @@ def test_people_to_help_prefers_people_not_already_listed_and_limits():
     assert len(people_to_help(me, [me, *others[:2]], skip_ids={"2", "3"}, rng=random.Random(1))) == 2
     # people I can't send a request to (open swap) are never shown
     assert people_to_help(me, [me, *others[:2]], never_ids={"2", "3"}) == []
+
+
+def test_search_people_finds_names_first_then_skills():
+    from matching import search_people
+    me = make("1", "Me Myself", ["Excel"], [])
+    lerato = make("2", "Lerato Mokoena", ["Public speaking"], ["Python"])
+    sipho = make("3", "Sipho Ndlovu", ["Python"], ["Public speaking"])
+    lebo = make("4", "Lebo Pythonson", ["Chess"], [])
+    users = [me, lerato, sipho, lebo]
+
+    assert [(u.name, hits) for u, hits in search_people("le", users, exclude_id="1")] == [
+        ("Lebo Pythonson", []), ("Lerato Mokoena", [])]
+    assert [u.name for u, _ in search_people("mokoena", users)] == ["Lerato Mokoena"]      # surname
+    assert [u.name for u, _ in search_people("lerato mo", users)] == ["Lerato Mokoena"]    # full name
+    # a name match comes before people who only teach the skill
+    assert [(u.name, hits) for u, hits in search_people("python", users)] == [
+        ("Lebo Pythonson", []), ("Sipho Ndlovu", ["Python"])]
+
+
+def test_search_people_ignores_middle_of_names_and_blank_queries():
+    from matching import search_people
+    users = [make("1", "Lerato Mokoena", ["Public speaking"], []), make("2", "Me", ["Excel"], [])]
+    assert search_people("rato", users) == []
+    assert search_people("  ", users) == []
+    assert search_people("me", users, exclude_id="2") == []     # never yourself

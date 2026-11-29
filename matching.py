@@ -94,6 +94,31 @@ def search_teachers(query: str, users: list[User], exclude_id: str | None = None
     return results
 
 
+def name_matches(query: str, name: str) -> bool:
+    """'le' matches 'Lerato Mokoena', so do 'mok' and 'lerato mo'; 'rato' doesn't."""
+    q, full = normalize(query), normalize(name)
+    return bool(q) and (full.startswith(q) or any(word.startswith(q) for word in full.split()))
+
+
+def search_people(query: str, users: list[User], exclude_id: str | None = None) -> list[tuple[User, list[str]]]:
+    """Classmates whose name matches `query` first, then people who teach a matching skill.
+
+    Each result is (user, their teach skills that contain the query).
+    """
+    if not normalize(query):
+        return []
+    by_name, by_skill = [], []
+    for user, hits in [(u, [s for s in u.teach if normalize(query) in normalize(s)])
+                       for u in users if u.id != exclude_id]:
+        if name_matches(query, user.name):
+            by_name.append((user, hits))
+        elif hits:
+            by_skill.append((user, hits))
+    by_name.sort(key=lambda r: r[0].name.lower())
+    by_skill.sort(key=lambda r: r[0].name.lower())
+    return by_name + by_skill
+
+
 def people_to_help(me: User, users: list[User], skip_ids=frozenset(), never_ids=frozenset(),
                    limit: int = 4, rng=random) -> list[User]:
     """A random handful of people who want to learn something (for "Lend a hand").

@@ -18,7 +18,7 @@ Built with **Python + Flet 1.1.4**, using **mockapi.io** (REST) or a local JSON 
 | **Profiles** | Sign up with name, WhatsApp number, 4-digit PIN (stored hashed, never as plain text), bio and skills. Edit any of it later (a new name asks for your PIN). You stay logged in on your device until you log out. |
 | **Smart matching** | Ranked matches with a match % ring. **Perfect Swaps** (you can teach each other) score 70–100% and always come first. |
 | **Lend a hand** | A shuffled handful of people who want to learn something. **Offer help** with anything they want, even if it's not on your profile, and ask for a skill back or nothing at all. |
-| **Search by skill** | "Who teaches Excel?" Results update as you type. |
+| **Search** | Find classmates by name, or by skill ("who teaches Excel?"). Results update as you type, and each result lets you offer help or propose a swap. |
 | **Swap requests** | Propose "I'll teach you X if you teach me Y" (or offer free help), then accept, decline, cancel or complete it. |
 | **One-tap WhatsApp** | Accepted swaps open WhatsApp with a friendly message already typed. |
 | **Live notifications** | The Requests badge updates within 5 seconds when someone sends you a request. No refresh needed. |
