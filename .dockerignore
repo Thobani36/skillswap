@@ -14,3 +14,4 @@ Dockerfile
 publish_web.py
 requirements-dev.txt
 pytest.ini
+copy_to_mockapi.py

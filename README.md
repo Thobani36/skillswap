@@ -83,6 +83,12 @@ To use **mockapi.io** instead:
    ```bash
    ../.venv/bin/python seed.py --reset
    ```
+   Or copy **your own local data** instead (replaces everything on mockapi; real-looking
+   phone numbers become fake ones, and swaps are re-linked to the users' new ids):
+   ```bash
+   ../.venv/bin/python copy_to_mockapi.py --dry-run   # see what would be copied
+   ../.venv/bin/python copy_to_mockapi.py
+   ```
 
 ### How the app uses the REST API (`storage.py`)
 
@@ -158,11 +164,12 @@ skillswap/
 ├── stats.py         # community statistics
 ├── seed_data.py     # demo classmates
 ├── seed.py          # load demo data into the configured backend
+├── copy_to_mockapi.py  # copy your local data file to mockapi.io
 ├── publish_web.py   # build the static online version (InfinityFree)
 ├── Dockerfile       # run as a container on a Docker host
 ├── ui/              # theme + reusable widgets
 ├── views/           # one file per screen; each returns an ft.View
-├── tests/           # pytest tests (45)
+├── tests/           # pytest tests (48)
 └── docs/design.md   # design document
 ```
 
@@ -176,7 +183,7 @@ cd skillswap
 ../.venv/bin/python -m pytest
 ```
 
-45 tests cover models, both storage backends (the API backend runs against a local
+48 tests cover models, both storage backends (the API backend runs against a local
 stand-in for mockapi.io), sign-up/login, profile edits (including renaming with your PIN),
 matching, the full swap and free-help lifecycles, and the community stats.
 
